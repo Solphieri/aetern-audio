@@ -1,0 +1,81 @@
+{
+  "name": "AETERN Fight Team — Trilha sonora",
+  "version": 1,
+  "mode": "shuffle",
+  "loop": true,
+  "initialVolume": 0.15,
+  "tracks": [
+    {
+      "id": "sports-rock",
+      "title": "Upbeat Energetic Sports Rock",
+      "artist": "Pro Tunes - Copyright Safe Music",
+      "file": "audio/sports-rock.mp3",
+      "license": "CC BY 4.0",
+      "source": "https://freemusicarchive.org/music/pro-tunes/single/upbeat-energetic-sports-rock-1/"
+    },
+    {
+      "id": "walk-on",
+      "title": "Walk On",
+      "artist": "Mr Smith",
+      "file": "audio/walk-on.mp3",
+      "license": "CC BY 4.0",
+      "source": "https://freemusicarchive.org/music/mr-smith/synchromatic/walk-on/"
+    },
+    {
+      "id": "house-u",
+      "title": "House U",
+      "artist": "1000 Handz",
+      "file": "audio/house-u.mp3",
+      "license": "CC BY 4.0",
+      "source": "https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/house-u/"
+    },
+    {
+      "id": "truth-vorm",
+      "title": "The truth is VØRM",
+      "artist": "VØRM",
+      "file": "audio/truth-vorm.mp3",
+      "license": "CC BY 4.0",
+      "source": "https://freemusicarchive.org/music/vorm/single/the-truth-is-vorm/"
+    },
+    {
+      "id": "jj",
+      "title": "JJ",
+      "artist": "Mr Smith",
+      "file": "audio/jj.mp3",
+      "license": "CC BY 4.0",
+      "source": "https://freemusicarchive.org/music/mr-smith/"
+    },
+    {
+      "id": "worthy-poor",
+      "title": "Myth Of The Worthy Poor",
+      "artist": "Kemaktun",
+      "file": "audio/worthy-poor.mp3",
+      "license": "CC BY 4.0",
+      "source": "https://freemusicarchive.org/music/kemaktun/kemaktuns-singles-volume-3/myth-of-the-worthy-poor/"
+    },
+    {
+      "id": "deregulation-tango",
+      "title": "The Deregulation Tango",
+      "artist": "Kemaktun",
+      "file": "audio/deregulation-tango.mp3",
+      "license": "CC BY 4.0",
+      "source": "https://freemusicarchive.org/music/kemaktun/"
+    },
+    {
+      "id": "who-da-illest",
+      "title": "Who da Illest",
+      "artist": "Ketsa",
+      "file": "audio/who-da-illest.mp3",
+      "license": "CC BY 4.0",
+      "source": "https://freemusicarchive.org/music/ketsa/"
+    },
+    {
+      "id": "sunflower-seed",
+      "title": "Ukraine Sunflower Seed Curse (Ukraine War Song)",
+      "artist": "Ukraine War Songs",
+      "file": "audio/sunflower-seed.mp3",
+      "license": "CC0 1.0",
+      "source": "https://freemusicarchive.org/music/ukraine-war-songs/ukraine-war-songs/ukraine-sunflower-seed-curse-ukraine-war-song/"
+    }
+  ]
+}
