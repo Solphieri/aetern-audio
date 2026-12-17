@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETERN Soundtrack</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d0d0e;color:#f6f3ed;font:14px system-ui,-apple-system,sans-serif}
+.player{padding:14px 16px;border:1px solid #665322;border-radius:12px;max-width:480px;margin:12px auto;background:#161616}
+header{display:flex;align-items:center;gap:12px}h1{margin:0;color:#d7ad42;font-size:13px;letter-spacing:2px}p{margin:5px 0;color:#d1c9b6}
+button{border:1px solid #a98635;border-radius:999px;background:#261f10;color:#f8e6b0;padding:10px 14px;cursor:pointer;font:inherit}button:focus-visible{outline:3px solid #fff}button:hover{background:#383016}
+.controls{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}small{display:block;color:#aaa;margin-top:10px}
+</style></head><body>
+<div class="player" role="region" aria-label="Música de fundo AETERN"><header><div aria-hidden="true" style="font-size:25px;color:#d7ad42">♫</div><div><h1>AETERN SOUNDTRACK</h1><p id="track" aria-live="polite">Carregando playlist…</p></div></header>
+<div class="controls"><button type="button" id="play" aria-label="Reproduzir música">▶ Reproduzir</button><button type="button" id="next">Próxima</button><button type="button" id="mute">🔊 Som ligado</button></div>
+<small id="note">Seu navegador pode exigir um clique antes de tocar música.</small><small><a style="color:#d7ad42" href="CREDITOS.md" target="_blank" rel="noopener">Créditos e licenças</a></small>
+<audio id="audio" preload="none"></audio></div>
+<script>
+(async()=>{
+  const audio=document.querySelector('#audio'), trackEl=document.querySelector('#track'), playBtn=document.querySelector('#play'), muteBtn=document.querySelector('#mute'), nextBtn=document.querySelector('#next'), note=document.querySelector('#note');
+  let tracks=[],current=-1,history=[],started=false;
+  audio.volume=.15;
+  function pick(){if(!tracks.length)return -1;if(tracks.length===1)return 0;let n;do{n=Math.floor(Math.random()*tracks.length)}while(n===current);return n}
+  function select(n){current=n;const t=tracks[n];audio.src=new URL(encodeURIComponent(t.file),location.href).href;trackEl.textContent=t.artist+' · '+t.title}
+  async function play(){if(!tracks.length)return;try{await audio.play();started=true;playBtn.textContent='❚❚ Pausar';note.textContent='Volume inicial de 15%.'}catch(e){playBtn.textContent='▶ Reproduzir';note.textContent='Clique em Reproduzir para ativar o som.'}}
+  function next(){if(!tracks.length)return;select(pick());play()}
+  playBtn.onclick=()=>{if(!audio.src||current<0){next();return}if(audio.paused)play();else{audio.pause();playBtn.textContent='▶ Reproduzir'}};
+  nextBtn.onclick=next;
+  muteBtn.onclick=()=>{audio.muted=!audio.muted;muteBtn.textContent=audio.muted?'🔇 Sem som':'🔊 Som ligado';muteBtn.setAttribute('aria-pressed',String(audio.muted))};
+  audio.addEventListener('ended',next);
+  audio.addEventListener('error',()=>{note.textContent='Não foi possível carregar esta faixa. Tente Próxima.';playBtn.textContent='▶ Reproduzir'});
+  try{const res=await fetch('playlist.json',{cache:'no-store'});if(!res.ok)throw Error('Playlist indisponível');const data=await res.json();tracks=(data.tracks||[]).filter(t=>t.file&&t.artist&&t.title);if(!tracks.length)throw Error('Playlist vazia');select(pick());await play()}catch(e){trackEl.textContent='Playlist indisponível';note.textContent=e.message}
+})();
+</script></body></html>
